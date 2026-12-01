@@ -1,8 +1,6 @@
 # Run It Like It Matters — on your laptop
 
-A beginner-friendly FastAPI service packaged with Docker Compose. It has a
-health endpoint, an information endpoint, a Docker healthcheck, restart
-recovery, and pytest tests.
+A beginner-friendly FastAPI service packaged with Docker Compose. It has a health endpoint, an information endpoint, a Docker healthcheck, a configured restart policy, and pytest tests.
 
 ## What you need
 
@@ -51,7 +49,7 @@ Open a second PowerShell window in the project folder using the File Explorer
 address bar steps above. Run:
 
 ```powershell
-docker compose run --rm api pytest
+docker compose run --rm api python -m pytest -v -p no:cacheprovider
 ```
 
 This uses the same Docker image as the service and automatically removes the
@@ -63,8 +61,7 @@ info endpoints.
 - Docker checks `/health` inside the container every 30 seconds. It waits up
   to 10 seconds at startup and marks the container unhealthy after three
   failed checks.
-- `restart: unless-stopped` tells Docker to restart the service if its
-  process crashes. Docker Desktop must remain running for recovery to happen.
+- restart: unless-stopped configures Docker to restart the service after an eligible container exit. Docker Desktop must remain running for restart recovery.
 - The restart policy does not restart a container after you intentionally
   stop the Compose project with **Ctrl+C** or `docker compose down`.
 
